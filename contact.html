@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Background Animation (Same as login.html) */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #000000, #0a0a0a, #1a1a1a, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating glowing particles */
+    .particle {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.6);
+      border-radius: 50%;
+      width: 6px;
+      height: 6px;
+      animation: floatUp linear infinite;
+      z-index: -1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+      color: #ff0101;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ffd500;
+    }
+
+    /* Contact Form Container */
+    .contact-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 80vh;
+      padding: 20px;
+    }
+
+    .contact-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      padding: 30px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .contact-box h2 {
+      text-align: center;
+      color: #00ffd0;
+      margin-bottom: 20px;
+      text-shadow: 0px 0px 10px rgba(0, 255, 208, 0.7);
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin: 8px 0;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 16px;
+      outline: none;
+      box-shadow: inset 0 0 8px rgba(255, 255, 255, 0.1);
+      transition: 0.3s;
+    }
+
+    input:focus, textarea:focus {
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 0 10px #1cc88a;
+    }
+
+    textarea {
+      resize: none;
+    }
+
+    .btn-send {
+      background: linear-gradient(45deg, #ff4c4c, #ff1a1a);
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      border: none;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s ease-in-out;
+      width: 100%;
+      margin-top: 10px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .btn-send:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 25px rgba(255, 76, 76, 0.8);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+      margin-top: 50px;
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Particles -->
+  <script>
+    for (let i = 0; i < 300; i++) {
+      let particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.animationDuration = (5 + Math.random() * 15) + "s";
+      particle.style.width = particle.style.height = Math.random() * 5 + "px";
+      document.body.appendChild(particle);
+    }
+  </script>
+
+  <!-- Navbar -->
+ <header>
+    <h1>🚦 Road Accident Reporting</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="reportnow.php">Report Accident</a>
+      <a href="trackstatus.html">Track Status/view details</a>
+      <a href="contact.html">Contact</a>
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Contact Form Section -->
+  <section class="contact-container">
+    <div class="contact-box">
+      <h2>📬 Contact Us</h2>
+      <form action="send_message.php" method="POST">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <input type="text" name="subject" placeholder="Subject" required>
+        <textarea name="message" rows="4" placeholder="Your Message..." required></textarea>
+        <button type="submit" class="btn-send">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Road Accident Reporting | Public Safety First
+  </footer>
+
+</body>
+</html>

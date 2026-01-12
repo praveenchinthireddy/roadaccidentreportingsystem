@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Accident Reporting - Home</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      color: #fff;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* FULLSCREEN ANIMATED BACKGROUND */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #000000, #000000, #000000, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 12s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating glowing particles */
+    .particle {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      width: 6px;
+      height: 6px;
+      animation: floatUp linear infinite;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Navbar */
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 15px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: rgb(0, 255, 195);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: #ff0101;
+    }
+    nav a {
+      color: rgb(255, 255, 255);
+      text-decoration: none;
+      margin: 0 15px;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #ffd500;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      padding: 20px;
+    }
+    .hero h2 {
+      font-size: 45px;
+      margin-bottom: 15px;
+      text-shadow: 0px 0px 15px rgba(255, 0, 0, 0.8);
+    }
+    .hero p {
+      font-size: 20px;
+      margin-bottom: 25px;
+      text-shadow: 0px 0px 10px rgba(32, 31, 31, 0.6);
+    }
+    .btn {
+      background: linear-gradient(45deg, #ff4c4c, #ff1a1a);
+      color: white;
+      padding: 14px 30px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      transition: 0.3s ease-in-out;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+    .btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(255, 76, 76, 0.7);
+    }
+
+    /* About Section (Floating Glass Box) */
+    .about {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 30px;
+      padding: 40px;
+      max-width: 1000px;
+      margin: 60px auto;
+      background: rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(0, 0, 0, 0.2);
+      border-radius: 20px;
+      backdrop-filter: blur(15px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 0, 0, 0.1);
+      animation: floatBox 4s ease-in-out infinite;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about:hover {
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 255, 255, 0.2);
+    }
+
+    @keyframes floatBox {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+      100% { transform: translateY(0); }
+    }
+
+    .about-text {
+      flex: 1;
+      min-width: 300px;
+    }
+
+    .about-text h3 {
+      font-size: 32px;
+      color: #4e73df;
+      margin-bottom: 15px;
+      text-shadow: 0px 0px 10px rgba(78, 115, 223, 0.7);
+    }
+
+    .about-text p {
+      font-size: 18px;
+      color: #f5f5f5;
+      line-height: 1.8;
+      text-align: justify;
+    }
+
+    .about img {
+      flex: 1;
+      max-width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+      border: 3px solid rgba(0, 0, 0, 0.2);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.85);
+      color: white;
+      text-align: center;
+      padding: 15px 0;
+      font-size: 14px;
+      margin-top: 50px;
+      backdrop-filter: blur(5px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Particles (Live Background) -->
+  <script>
+    for (let i = 0; i < 500; i++) {
+      let particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.animationDuration = (5 + Math.random() * 20) + "s";
+      particle.style.width = particle.style.height = Math.random() * 6 + "px";
+      document.body.appendChild(particle);
+    }
+  </script>
+
+  <!-- Navbar -->
+  <header>
+    <h1>🚦 Road Accident Reporting</h1>
+    <nav>
+      <a href="home.html">Home</a>
+      <a href="reportnow.php">Report Accident</a>
+      <a href="trackstatus.html">Track Status/view details</a>
+      
+      <a href="index.html">Logout</a>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h2>🚨 Report Road Accidents Instantly</h2>
+    <p>Help save lives by reporting accidents quickly and accurately.</p>
+    <a href="reportnow.php" class="btn">📑 Report Now</a>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-text">
+      <h3>About This Website</h3>
+      <p>
+        The Road Accident Reporting System is a digital platform designed to improve public safety and emergency response. 
+        Citizens can instantly report accidents with essential details such as location, severity, and number of victims. 
+        This system immediately notifies emergency services like police, ambulance, and fire departments, allowing them to 
+        reach the spot faster and save lives.  
+        <br><br>
+        Apart from reporting, users can track the status of their complaint, receive updates from authorities, 
+        and stay informed about safety measures. Our goal is to make roads safer and ensure no time is wasted 
+        during emergencies.
+      </p>
+    </div>
+    <img src="https://m.media-amazon.com/images/I/91JapJzpkvL.jpg" alt="Emergency Help">
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Road Accident Reporting | Designed for Public Safety
+  </footer>
+
+</body>
+</html>

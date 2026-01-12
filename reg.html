@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Registration - Road Accident Reporting</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+      background: black;
+    }
+    canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; }
+    .container {
+      position: relative;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 40px 30px;
+      border-radius: 20px;
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      color: white;
+      z-index: 2;
+    }
+    h2 { font-size: 28px; margin-bottom: 15px; color: #ff4c4c; }
+    .input-group { margin-bottom: 20px; text-align: left; }
+    label { font-size: 14px; display: block; margin-bottom: 5px; color: #ddd; }
+    input, select {
+      width: 100%; padding: 12px; border: none; border-radius: 8px;
+      font-size: 16px; background: rgba(255,255,255,0.08); color: white;
+    }
+    input:focus, select:focus { border: 1px solid #ff4c4c; }
+    .btn {
+      width: 100%; background: linear-gradient(45deg, #ff4c4c, #ff1a1a);
+      color: black; padding: 12px; border: none; border-radius: 8px;
+      font-size: 18px; font-weight: bold; cursor: pointer;
+      margin-top: 10px;
+    }
+    .btn:hover { transform: scale(1.05); }
+    .link { margin-top: 15px; font-size: 14px; }
+    .link a { color: #00ffb3; text-decoration: none; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div class="container">
+    <h2>📝 Registration</h2>
+    <form action="reg.php" method="POST">
+      <div class="input-group">
+        <label>Full Name</label>
+        <input type="text" name="fullname" required>
+      </div>
+      <div class="input-group">
+        <label>Email</label>
+        <input type="email" name="email" required>
+      </div>
+      <div class="input-group">
+        <label>Password</label>
+        <input type="password" name="password1" required>
+      </div>
+      <div class="input-group">
+        <label>Security Question</label>
+        <select name="security_question" required>
+          <option value="">-- Select a Question --</option>
+          <option value="pet">What is your favourite pet's name?</option>
+          <option value="friend">What is your best friend's name?</option>
+          <option value="school">What is your first school name?</option>
+          <option value="city">Which city were you born in?</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label>Answer</label>
+        <input type="text" name="security_answer" placeholder="Enter your answer" required>
+      </div>
+      <button type="submit" class="btn" name="button">Register</button>
+      <div class="link">
+        Already have an account? <a href="login.html">Login</a>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    // ⭐ Canvas animation same as before
+    const canvas = document.getElementById("starCanvas");
+    const ctx = canvas.getContext("2d");
+    let stars = [];
+    function resizeCanvas(){ canvas.width=window.innerWidth; canvas.height=window.innerHeight; }
+    window.addEventListener("resize", resizeCanvas); resizeCanvas();
+    function createStars(){ stars=[]; for(let i=0;i<150;i++){ stars.push({x:Math.random()*canvas.width,y:Math.random()*canvas.height,size:Math.random()*2,speed:Math.random()*0.5+0.2});}}
+    function drawStars(){ ctx.clearRect(0,0,canvas.width,canvas.height); ctx.fillStyle="white"; stars.forEach(star=>{ctx.beginPath(); ctx.arc(star.x,star.y,star.size,0,Math.PI*2); ctx.fill();});}
+    function updateStars(){ stars.forEach(star=>{ star.y+=star.speed; if(star.y>canvas.height){star.y=0; star.x=Math.random()*canvas.width;}});}
+    function animate(){ drawStars(); updateStars(); requestAnimationFrame(animate);}
+    createStars(); animate();
+  </script>
+</body>
+</html>

@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Road Accident Reporting | Welcome</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: black;
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    /* Floating star animation */
+    canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      background: black;
+    }
+
+    .container {
+      z-index: 1;
+      max-width: 700px;
+      padding: 30px;
+      background: rgba(20, 20, 20, 0.8);
+      border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.7);
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    h1 {
+      font-size: 48px;
+      margin-bottom: 15px;
+      color: #ff4c4c;
+      text-shadow: 0px 0px 15px rgba(255, 76, 76, 0.8);
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 20px;
+      margin-bottom: 40px;
+      line-height: 1.6;
+      color: #ddd;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    a {
+      text-decoration: none;
+      padding: 14px 35px;
+      border-radius: 30px;
+      font-weight: bold;
+      font-size: 18px;
+      transition: all 0.3s ease-in-out;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn-login {
+      background: linear-gradient(45deg, #ff4c4c, #ff1a1a);
+      color: white;
+    }
+    .btn-login:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 25px rgba(255, 76, 76, 0.8);
+    }
+
+    .btn-register {
+      background: linear-gradient(45deg, #007bff, #0056b3);
+      color: white;
+    }
+    .btn-register:hover {
+      transform: scale(1.08);
+      box-shadow: 0 6px 25px rgba(0, 123, 255, 0.8);
+    }
+
+    footer {
+      position: absolute;
+      bottom: 15px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 14px;
+      color: #aaa;
+      letter-spacing: 1px;
+      z-index: 1;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      h1 { font-size: 34px; }
+      p { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="starCanvas"></canvas>
+
+  <div class="container">
+    <h1>🚦 Road Accident Reporting System</h1>
+    <p>
+      Report accidents quickly, notify emergency services, and track updates instantly.
+      Your quick response can save lives — take action now!
+    </p>
+
+    <div class="buttons">
+      <a href="login.html" class="btn-login">🔑 Login</a>
+      <a href="reg.html" class="btn-register">📝 Register</a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2025 Road Accident Reporting | Public Safety First
+  </footer>
+
+  <script>
+    // Star background animation
+    const canvas = document.getElementById('starCanvas');
+    const ctx = canvas.getContext('2d');
+    let stars = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function createStars() {
+      stars = [];
+      for (let i = 0; i < 100; i++) {
+        stars.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2,
+          speed: Math.random() * 0.5 + 0.2
+        });
+      }
+    }
+
+    function drawStars() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.fillStyle = "white";
+      stars.forEach(star => {
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.radius, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    function updateStars() {
+      stars.forEach(star => {
+        star.y += star.speed;
+        if (star.y > canvas.height) {
+          star.y = 0;
+          star.x = Math.random() * canvas.width;
+        }
+      });
+    }
+
+    function animateStars() {
+      drawStars();
+      updateStars();
+      requestAnimationFrame(animateStars);
+    }
+
+    createStars();
+    animateStars();
+  </script>
+</body>
+</html>

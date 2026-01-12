@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Emergency Services - Admin Dashboard</title>
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      color: rgb(154, 255, 247);
+      margin: 0;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* FULLSCREEN ANIMATED BLACK BACKGROUND */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(-45deg, #000000, #0d0d0d, #1a1a1a, #000000);
+      background-size: 400% 400%;
+      animation: gradientMove 15s ease infinite;
+      z-index: -2;
+    }
+
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Floating glowing particles */
+    .particle {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.7);
+      border-radius: 50%;
+      width: 6px;
+      height: 6px;
+      animation: floatUp linear infinite;
+      z-index: -1;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) scale(0.5); opacity: 0; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Overlay for content readability */
+    .overlay {
+      background: rgba(0, 0, 0, 0.6);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Navbar */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 10;
+    }
+    header h1 {
+      font-size: 24px;
+      letter-spacing: 1px;
+      color: #ff4c4c;
+    }
+    nav a {
+      color: #ffffff;
+      text-decoration: none;
+      margin: 0 15px;
+      font-weight: bold;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    nav a:hover {
+      color: #f6ff00;
+    }
+
+    /* Center Content */
+    .main-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+    }
+    .main-content h2 {
+      font-size: 40px;
+      margin-bottom: 15px;
+      font-weight: bold;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.8);
+    }
+    .main-content p {
+      font-size: 18px;
+      max-width: 700px;
+      margin-bottom: 25px;
+      text-shadow: 1px 1px 5px rgba(0,0,0,0.8);
+    }
+    .btn {
+      display: inline-block;
+      padding: 12px 30px;
+      background: linear-gradient(45deg, #ff4c4c, #ff1a1a);
+      color: white;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 18px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      transition: 0.3s ease-in-out;
+    }
+    .btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 20px rgba(255, 76, 76, 0.7);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 10px 0;
+      background: rgba(0, 0, 0, 0.7);
+      font-size: 14px;
+      backdrop-filter: blur(5px);
+      color: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Particles Background -->
+  <script>
+    for (let i = 0; i < 500; i++) {
+      let particle = document.createElement("div");
+      particle.classList.add("particle");
+      particle.style.left = Math.random() * 100 + "vw";
+      particle.style.animationDuration = (5 + Math.random() * 20) + "s";
+      particle.style.width = particle.style.height = Math.random() * 5 + "px";
+      document.body.appendChild(particle);
+    }
+  </script>
+
+  <div class="overlay">
+    <!-- Navbar -->
+    <header>
+      <h1>🚨 Emergency Services</h1>
+      <nav>
+        <a href="admin.html">Home</a>
+        <a href="viewreports.php">View Reports</a>
+        <a href="updatestatus.html">Update Status</a>
+
+        <a href="index.html">Logout</a>
+      </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <h2>Welcome to the Emergency Response Dashboard</h2>
+      <p>
+        This dashboard allows emergency service teams to access, review, and respond to reported road accidents in real time. 
+        Click below to view all reported incidents and take necessary action to save lives.
+      </p>
+      <a href="viewreports.php" class="btn">📑 View Accident Reports</a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      &copy; 2025 Road Accident Reporting | Emergency Services Dashboard
+    </footer>
+  </div>
+</body>
+</html>
